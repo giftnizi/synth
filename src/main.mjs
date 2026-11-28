@@ -7,6 +7,8 @@ import {noteToFreq} from './note.mjs';
 //this specific line grabs the button delcared within the index.html file
 const playBtn = document.getElementById('play-btn');
 
+//this specifc line grabs the waveform selectoro within the index.html
+const waveSelect = document.getElementById('waveform-select');
 //using a single audiocontect refernce this time, soo that we dont spawn multiple nor unlimited all at once
 let audioCtx = null;
 
@@ -19,13 +21,13 @@ playBtn.addEventListener('click', async () =>{
 	//resumes the state if the browser starts ina a "suspended" state
 	if (audioCtx.state === "suspended"){
 		await audioCtx.resume();
-	}
+	}	
 
-	console.log('AudioContext state on play:', audioCtx.state);
+	//console.log('AudioContext state on play:', audioCtx.state);
 
-	//this now creates a single osc which is how sound is produced, thankfully jscript has them nativelyy
+	//creating the osc and reading  the chosen waveform from the burger or drop down menu within index.html
 	const osc = audioCtx.createOscillator();
-	osc.type = 'triangle';
+	osc.type = waveSelect.value;
 	osc.frequency.value = noteToFreq('C4');
 
 	//creating a gain which puts an output level
@@ -33,8 +35,7 @@ playBtn.addEventListener('click', async () =>{
 	gain.gain.value = 0.2;
 
 	//connecting the audio graph. osc >> gain >> output
-	osc.connect(gain);
-	gain.connect(audioCtx.destination);
+	osc.connect(gain).connect(audioCtx.destination);
 
 	//this tells the sound should play (when pressed) then and for one second
 	const now = audioCtx.currentTime;
