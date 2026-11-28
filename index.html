@@ -6,9 +6,18 @@
 	<title>WEB-SYNTH</title>
 </head>
 <body>
-	<!-- this button will be used to start/resume audio -->
-	<button id="play-btn" type="button">PLAY</button>
+	<!-- this is the waveform selector -->
+	<label for="waveform-select">Waveform:</label>
+	<select id="waveform-select">
+		<option value="sine">Sine</option>
+		<option value="triangle">Triangle</option>
+		<option value="square">Square</option>
+		<option value="sawtooth">Sawtooth</option>
+	</select>
 
+	<!-- this button is still used to start and resume audio -->
+	<button id="play-btn" type="button">Play</button>
+	
 	<script type="module" src="./src/main.mjs"></script>
 </body>
 </html>	
