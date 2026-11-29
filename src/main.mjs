@@ -28,12 +28,12 @@ playBtn.addEventListener('click', async () =>{
 	//creating the osc and reading  the chosen waveform from the burger or drop down menu within index.html
 	const osc = audioCtx.createOscillator();
 	osc.type = waveSelect.value;
-	osc.frequency.value = noteToFreq('C4');
+	osc.frequency.value = noteToFreq('G4');
 
 	//creating a gain which puts an output level
 	const gain = audioCtx.createGain();
 
-	//working on th envelope of the audioCtx
+	//working on th envelope of the audioCtx (NB Keep attack + release smaller than duration)
 	const peakGain = 0.2;	//highest volume output
 	const attack = 0.02;	//fade in length
 	const release = 0.03;	//fade out before the note ends
@@ -52,7 +52,7 @@ playBtn.addEventListener('click', async () =>{
 
 	//holding peakGain and fadinf out, essentiall ramp down to 0
 	gain.gain.setValueAtTime(peakGain, releaseStart);
-	gain.gain.linearRampToValueAtTime(0 + releaseEnd);
+	gain.gain.linearRampToValueAtTime(0, releaseEnd);
 	
 	//connecting the audio graph. osc >> gain >> output
 	osc.connect(gain).connect(audioCtx.destination);
