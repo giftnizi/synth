@@ -33,17 +33,31 @@ playBtn.addEventListener('click', async () =>{
 	//creating a gain which puts an output level
 	const gain = audioCtx.createGain();
 
+	//working on th envelope of the audioCtx
+	const peakGain = 0.2;	//highest volume output
+	const attack = 0.02;	//fade in length
+	const release = 0.03;	//fade out before the note ends
+	const duration = 1.0;	//total audioCtx length/duration
+
 	//this tells the sound should play (when pressed) then and for one second
 	const now = audioCtx.currentTime;
 
-	//this adjustment to gain.gain.value is to avoid the click and pop at the begining caused by a spike in volume change, its pllanned to make it natural change
-	gain.gain.setValueAtTime(0, now);
-	//this is the specifc ramp up to 0.2 in volume, the previous line sets the volume at 0 at now
-	gain.gain.linearRampToValueAtTime(0.2, 0.05);
+	//math to automatically adjust the audio envolope being you change the attack release and duration
+	const releaseStart = now + Math.max(attack, duration - release);
+	const releaseEnd = now + duration;
 
+	//now is 0.00s and we ramp up to peakGain see const to adjust value
+	gain.gain.setValueAtTime(0, now);
+	gain.gain.linearRampToValueAtTime(peakGain, now + attack);
+
+	//holding peakGain and fadinf out, essentiall ramp down to 0
+	gain.gain.setValueAtTime(peakGain, releaseStart);
+	gain.gain.linearRampToValueAtTime(0 + releaseEnd);
+	
 	//connecting the audio graph. osc >> gain >> output
 	osc.connect(gain).connect(audioCtx.destination);
-	
+
+	//from now to a trail of silmce that happens after releaseEnd
 	osc.start(now);
-	osc.stop(now + 1);
+	osc.stop(releaseEnd + 0.02);
 });
