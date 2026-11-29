@@ -32,13 +32,18 @@ playBtn.addEventListener('click', async () =>{
 
 	//creating a gain which puts an output level
 	const gain = audioCtx.createGain();
-	gain.gain.value = 0.2;
-
-	//connecting the audio graph. osc >> gain >> output
-	osc.connect(gain).connect(audioCtx.destination);
 
 	//this tells the sound should play (when pressed) then and for one second
 	const now = audioCtx.currentTime;
+
+	//this adjustment to gain.gain.value is to avoid the click and pop at the begining caused by a spike in volume change, its pllanned to make it natural change
+	gain.gain.setValueAtTime(0, now);
+	//this is the specifc ramp up to 0.2 in volume, the previous line sets the volume at 0 at now
+	gain.gain.linearRampToValueAtTime(0.2, 0.05);
+
+	//connecting the audio graph. osc >> gain >> output
+	osc.connect(gain).connect(audioCtx.destination);
+	
 	osc.start(now);
 	osc.stop(now + 1);
 });
