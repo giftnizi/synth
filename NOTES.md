@@ -6,7 +6,19 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 
 30 Nov focused on adjusting how the audio sounds a bit, like the adsr of the sound
 
+01 Dec considering the option of using the keyboard within index to play keys instead of a single audioCtx, may tackle later
 
+
+
+- 2026-12-01 (65de1bb): 01-DEC-2026 ---succesfuly adjusted main by branching the filterPreset to filter-type, now drop down options on page have audible change and different preset filters
+- 2026-12-01 (b4fbf7f): 01-DEC-2026 ---noticed a typo which prevented main from linking to index, changed from filer-type -> filter-type
+- 2026-12-01 (84fa9a8): 1-DEC-2026 ---added the biquadFilter and connected, currently only lowpass works, drop down still ineffective
+- 2026-12-01 (c54ab7a): 01-DEC-2026 ---added a drop down menu for filter types, will work in main.mjs to provide audioble change
+- 2026-11-30 (12ffbfc): 29-NOV-2026 ---reverted gitignore changes since the ignored files were removed from the repo
+- 2026-11-30 (6aad54e): 30-NOV-2026 ---updated package.json which pointed to the wrong main
+- 2026-11-30 (056220c): 30-NOV-2026 ---actually removed the redundant files, such as before..txt and debug...txt
+- 2026-11-30 (df793e4): 30-NOV-2026 ---removing files, unnecesary to public view, mainly old code such as before-waveform.txt and debugCode.txt
+- 2026-11-30 (38fc6a6): 30-NOV-2026 ---updated NOTES.md with git log commit messages of the day
 - 2026-11-30 (bdaeda7): 30-NOV-2026 ---audioCtx had no output because of a clumsy typo. checked verified and works. issue was gain.gain.linearRampToValueAtTime(0, + releaseEnd) with the plus sign
 - 2026-11-30 (6bbcadb): 30-NOV-2026 ---decided to make the envelope of audioCtx more adjustable by the now available const attack, release, duration
 - 2026-11-30 (a3237b7): 30-NOV-2026 ---decided to use linearRampToValueAtTime method on AudioParam to fade in the audio at the start
