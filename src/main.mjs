@@ -9,6 +9,10 @@ const playBtn = document.getElementById('play-btn');
 
 //this specifc line grabs the waveform selectoro within the index.html
 const waveSelect = document.getElementById('waveform-select');
+
+//this specific line grabs the filter type dropdown burger from index.html
+
+
 //using a single audiocontect refernce this time, soo that we dont spawn multiple nor unlimited all at once
 let audioCtx = null;
 
@@ -33,6 +37,10 @@ playBtn.addEventListener('click', async () =>{
 	//creating a gain which puts an output level
 	const gain = audioCtx.createGain();
 
+	//create a lowpass filter node to remove high frequencies
+	const filter = audioCtx.createBiquadFilter();
+	filter.type = "lowpass";
+	
 	//working on th envelope of the audioCtx (NB Keep attack + release smaller than duration)
 	const peakGain = 0.2;	//highest volume output
 	const attack = 0.02;	//fade in length
@@ -46,6 +54,13 @@ playBtn.addEventListener('click', async () =>{
 	const releaseStart = now + Math.max(attack, duration - release);
 	const releaseEnd = now + duration;
 
+
+	//this code sets where the cutoff frequency is in hz. lower is warm/muffled, higher is bright/harsher
+	filter.frequency.setValueAtTime(800, now);
+
+	//setting the resonance, how harsh or agressice the filter takes effect at the cutoff value. 1 is gentle, higher is more emphasized
+	filter.Q.setValueAtTime(1.4, now);
+
 	//now is 0.00s and we ramp up to peakGain see const to adjust value
 	gain.gain.setValueAtTime(0, now);
 	gain.gain.linearRampToValueAtTime(peakGain, now + attack);
@@ -54,8 +69,8 @@ playBtn.addEventListener('click', async () =>{
 	gain.gain.setValueAtTime(peakGain, releaseStart);
 	gain.gain.linearRampToValueAtTime(0, releaseEnd);
 	
-	//connecting the audio graph. osc >> gain >> output
-	osc.connect(gain).connect(audioCtx.destination);
+	//adjusted such that connecting is osc >> filter >> gain >> output
+	osc.connect(filter).connect(gain).connect(audioCtx.destination);
 
 	//from now to a trail of silmce that happens after releaseEnd
 	osc.start(now);
