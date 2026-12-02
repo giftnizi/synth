@@ -9,6 +9,9 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 01 Dec considering the option of using the keyboard within index to play keys instead of a single audioCtx, may tackle later
 
 02 Dec succesfully debuged the errors that arose when typing out the code
+🪅🪅🪅🪅 it works 🎊🎊🎊 alright time to get some sleep, see you next time
+
+
 
 
 - 2026-12-02 (daeae9e): 02-DEC-2026 ---found debug info on devtools informing me of certain errors like missing a comma. i should pay more atttention to such things
