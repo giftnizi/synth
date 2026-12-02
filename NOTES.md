@@ -8,8 +8,14 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 
 01 Dec considering the option of using the keyboard within index to play keys instead of a single audioCtx, may tackle later
 
+02 Dec succesfully debuged the errors that arose when typing out the code
 
 
+- 2026-12-02 (daeae9e): 02-DEC-2026 ---found debug info on devtools informing me of certain errors like missing a comma. i should pay more atttention to such things
+- 2026-12-02 (e9a3ecc): 02-DEC-2026 ---found the chain broken, fixed the chain but the audio still does not play
+- 2026-12-02 (83a2e7f): 02-DEC-2026 ---presumably finished mapping the keys to play sound within the browser, will be testing more thoroughly
+- 2026-12-02 (53ace14): 02-DEC-2026 ---cleaning up main.mjs moving the filter presets outside of the click handler and using setvalue for the freq, before attempting to wireup keyboard
+- 2026-12-01 (c5271db): 01-DEC-2026 ---updated NOTES.md to include all recent changes, and potential ideas for project moving forward
 - 2026-12-01 (65de1bb): 01-DEC-2026 ---succesfuly adjusted main by branching the filterPreset to filter-type, now drop down options on page have audible change and different preset filters
 - 2026-12-01 (b4fbf7f): 01-DEC-2026 ---noticed a typo which prevented main from linking to index, changed from filer-type -> filter-type
 - 2026-12-01 (84fa9a8): 1-DEC-2026 ---added the biquadFilter and connected, currently only lowpass works, drop down still ineffective
