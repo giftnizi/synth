@@ -11,9 +11,12 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 02 Dec succesfully debuged the errors that arose when typing out the code
 🪅🪅🪅🪅 it works 🎊🎊🎊 alright time to get some sleep, see you next time
 
+03 Dec today i decided to take a break and study a bit more of the code, exploring ideas
 
 
 
+- 2026-12-02 (15b032c): 02-DEC-2026 ---it works, keys an everything. ╭( ๐_๐)╮
+- 2026-12-02 (29ed495): 02-DEC-2026 ---not sure what to do next with this project, updated NOTES.md with the completed task
 - 2026-12-02 (daeae9e): 02-DEC-2026 ---found debug info on devtools informing me of certain errors like missing a comma. i should pay more atttention to such things
 - 2026-12-02 (e9a3ecc): 02-DEC-2026 ---found the chain broken, fixed the chain but the audio still does not play
 - 2026-12-02 (83a2e7f): 02-DEC-2026 ---presumably finished mapping the keys to play sound within the browser, will be testing more thoroughly
