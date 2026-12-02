@@ -29,21 +29,20 @@ const KEY_TO_NOTE = {
 	n: 'A3',
 	j: 'A#3',
 	m: 'B3',
-	,: 'C4'
+	',': 'C4', //Uncaught SyntaxError: Unexpected identifier 'u' i missed adding a comma
 	u: 'C4',
-	8: 'C#4',
+	'8': 'C#4',
 	i: 'D4',
-	9: 'D#4',
+	'9': 'D#4',
 	o: 'E4',
 	p: 'F4',
-	-: 'F#4',
-	[: 'G4',
-	=: 'G#4',
+	'-': 'F#4',
+	'[': 'G4',
+	'=': 'G#4',
 	t: 'A4',
-	6: 'A#4',
+	'6': 'A#4',
 	y: 'B4',
-	r: 'C5'
-}
+} //was trigger happy in adding extra values forgot to put it all in quotations such that i reads as a string
 //using a single audiocontect refernce this time, soo that we dont spawn multiple nor unlimited all at once
 let audioCtx = null;
 
@@ -113,7 +112,7 @@ playBtn.addEventListener('click', () =>{
 //plays the note after it being pressed on the keyboard (doesnt continues play the note when the key is held)
 window.addEventListener('keydown', (event) =>{
 	if (event.repeat){
-		returun;
+		return; //caught a typo here, it was returun before
 	}
 	const noteName = KEY_TO_NOTE[event.key.toLowerCase()];
 	if (noteName){
