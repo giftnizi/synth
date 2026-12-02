@@ -98,7 +98,7 @@ async function playNote(noteName) {
 	gain.gain.linearRampToValueAtTime(0, releaseEnd);
 		
 	//adjusted such that connecting is osc >> filter >> gain >> output
-	osc.connect(filter).connect(gain).connect(audioCtx.destination);
+	osc.connect(filter).connect(gain).connect(ctx.destination); //caught the error which led to audio not playing
 
 	//start from now to a trail of silmce that happens after releaseEnd
 	osc.start(now);
