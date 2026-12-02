@@ -15,11 +15,40 @@ const FILTER_PRESET = {
 	notch: {freq: 1000, q: 4.0}
 }; //this is a object literal
 
+//mapping keyboard notes lowercase to note names
+const KEY_TO_NOTE = {
+	z: 'C3',
+	s: 'C#3',
+	x: 'D3',
+	d: 'D#3',
+	c: 'E3',
+	v: 'F3',
+	g: 'F#3',
+	b: 'G3',
+	h: 'G#3',
+	n: 'A3',
+	j: 'A#3',
+	m: 'B3',
+	,: 'C4'
+	u: 'C4',
+	8: 'C#4',
+	i: 'D4',
+	9: 'D#4',
+	o: 'E4',
+	p: 'F4',
+	-: 'F#4',
+	[: 'G4',
+	=: 'G#4',
+	t: 'A4',
+	6: 'A#4',
+	y: 'B4',
+	r: 'C5'
+}
 //using a single audiocontect refernce this time, soo that we dont spawn multiple nor unlimited all at once
 let audioCtx = null;
 
 //this logic is used to check wether audio has been said to play after clicking the button
-playBtn.addEventListener('click', async () =>{
+async function ensureAudioContext() {
 	//it created the audiocontext after the first press
 	if (!audioCtx){
 		audioCtx = new AudioContext();
@@ -28,20 +57,22 @@ playBtn.addEventListener('click', async () =>{
 	if (audioCtx.state === "suspended"){
 		await audioCtx.resume();
 	}
+	return audioCtx;
+}
 
-	
-	const now = audioCtx.currentTime; //this tells the sound should play (when pressed) then and for one second
-	//this is the attmpt to make the keyboard play notes
-	const noteName = 'A4';
-	const freq = noteToFreq(noteName); // this is used to convert note labels into Hertz
+//we use async function because =>{} cannot be directly named in their signature they need a const or let
+async function playNote(noteName) {
+	const ctx = await ensureAudioContext();
+	const now = ctx.currentTime; //this tells the sound should play (when pressed) then and for one second
+	const freq = noteToFreq(noteName); // this is used to convert note labels into Hertz	
 
 	//creating the osc and reading  the chosen waveform from the burger or drop down menu within index.html
-	const osc = audioCtx.createOscillator();
+	const osc = ctx.createOscillator();
 	osc.type = waveSelect.value;
 	osc.frequency.setValueAtTime(freq, now);
 	
 	//create a lowpass filter node to remove high frequencies
-	const filter = audioCtx.createBiquadFilter();
+	const filter = ctx.createBiquadFilter();
 	filter.type = filterSelect.value; //this code sets where the cutoff frequency is in hz (adjustable in object literal const filterPreset). lower is warm/muffled, higher is bright/harsher
 	//fall back to lowpass incase an unknown value appeaars of filterpresets
 	const preset = FILTER_PRESET[filter.type] ?? FILTER_PRESET.lowpass;
@@ -49,7 +80,7 @@ playBtn.addEventListener('click', async () =>{
 	filter.Q.setValueAtTime(preset.q, now); //setting the resonance, how harsh or agressice the filter takes effect at the cutoff value. 1 is gentle, higher is more emphasized
 
 	//creating gain node schedule attack/hold/release envelope,  which puts an output level
-	const gain = audioCtx.createGain();
+	const gain = ctx.createGain();
 	//working on th envelope of the audioCtx (NB Keep attack + release smaller than duration)
 	const peakGain = 0.2;	//highest volume output
 	const attack = 0.02;	//fade in length
@@ -72,4 +103,20 @@ playBtn.addEventListener('click', async () =>{
 	//start from now to a trail of silmce that happens after releaseEnd
 	osc.start(now);
 	osc.stop(releaseEnd + 0.02);
+}
+
+//keeping this play button for testing, just incase we need to debug using it
+playBtn.addEventListener('click', () =>{
+	playNote('A4');
+});
+
+//plays the note after it being pressed on the keyboard (doesnt continues play the note when the key is held)
+window.addEventListener('keydown', (event) =>{
+	if (event.repeat){
+		returun;
+	}
+	const noteName = KEY_TO_NOTE[event.key.toLowerCase()];
+	if (noteName){
+		playNote(noteName);
+	}
 });
