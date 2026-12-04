@@ -31,10 +31,10 @@ export function noteToFreq(name){
 	//searches for the semitone offset after the pitch class is parsed
 	const semitoneOffset = PITCH_OFFSETS[pitchClass];
 
-	//throwing an error that lets us know the note is not within the 12 octave range
-	if (Number.isNaN(octave)){
-		throw new Error(`Invalid octave in note "${name}": expeccted a number between 0-12`);
-	}
+	//throwing an error that lets us know the note is not within the 8 octave range
+	if (Number.isNaN(octave) || octave < 0 || octave > 7){
+		throw new Error(`Invalid octave in note "${name}": expeccted a number between 0-7`);
+	} //adjusted so that its between 7 octaves, like a regular piano
 
 	//throwing an error igf the pitch class is not wihtin the PITCH_OFFSETS
 	if (semitoneOffset === undefined) {
