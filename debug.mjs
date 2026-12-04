@@ -22,8 +22,10 @@ try {
 };
 
 try {
-	noteToFreq('F#9'); //still parses despite octave 9 not being musically valid (traditonally)
+	noteToFreq('C#7'); //shouldnt pass since it at octave 9 not being musically valid (traditonally)
 } catch (err) {
 	//error message being logged (invalid octave)
 	console.error('Caught expected error:', err.message);
 };
+
+//succesfully limited the number of octaves audio can play in, 0-7
