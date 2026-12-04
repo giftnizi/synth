@@ -13,8 +13,10 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 
 03 Dec today i decided to take a break and study a bit more of the code, exploring ideas
 
+04 Dec checked the logic within notes.mjs and noticed that C#9 parses, will change that eventually.
 
-
+- 2026-12-04 (e54d258): 04-DEC-2026 ---was debugging some values of src/notes.mjs
+- 2026-12-03 (843188e): 03-DEC-2026 ---taking time to review code and see what i can gather
 - 2026-12-02 (15b032c): 02-DEC-2026 ---it works, keys an everything. ╭( ๐_๐)╮
 - 2026-12-02 (29ed495): 02-DEC-2026 ---not sure what to do next with this project, updated NOTES.md with the completed task
 - 2026-12-02 (daeae9e): 02-DEC-2026 ---found debug info on devtools informing me of certain errors like missing a comma. i should pay more atttention to such things
