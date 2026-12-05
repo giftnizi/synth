@@ -15,6 +15,12 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 
 04 Dec checked the logic within notes.mjs and noticed that C#9 parses, will change that eventually.
 
+05 Dec succesfully limited the amount of octaves. will clean up comments later
+
+- 2026-12-05 (ab0b3ef): 05-DEC-2026 ---was able to succesfully add a limit to what  octaves play, from 0-7
+- 2026-12-05 (9bdf5fe): 05-DEC-2026 ---tested to see if the code is limited to 7 octaves
+- 2026-12-04 (01663d5): 04-DEC-2026 ---first readme
+- 2026-12-04 (a33c7de): 4-DEC-2026 ---updated to include the idea of limiting how many octaves can be played, may not persue idea, undecided
 - 2026-12-04 (e54d258): 04-DEC-2026 ---was debugging some values of src/notes.mjs
 - 2026-12-03 (843188e): 03-DEC-2026 ---taking time to review code and see what i can gather
 - 2026-12-02 (15b032c): 02-DEC-2026 ---it works, keys an everything. ╭( ๐_๐)╮
