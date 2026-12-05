@@ -4,28 +4,31 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>WEB-SYNTH</title>
+	<link rel="stylesheet" href="./style.css" /> <!-- linking this to the simple blue style.css we made -->
 </head>
 <body>
-	<!-- this is the waveform selector -->
-	<label for="waveform-select">Waveform:</label>
-	<select id="waveform-select">
-		<option value="sine">Sine</option>
-		<option value="triangle">Triangle</option>
-		<option value="square">Square</option>
-		<option value="sawtooth">Sawtooth</option>
-	</select>
+	<main class="synth-panel"> <!-- this references the synth panel class we made in the css -->
+		<!-- this is the waveform selector -->
+		<label for="waveform-select">Waveform:</label>
+		<select id="waveform-select">
+			<option value="sine">Sine</option>
+			<option value="triangle">Triangle</option>
+			<option value="square">Square</option>
+			<option value="sawtooth">Sawtooth</option>
+		</select>
 
-	<!-- this is the drop down burger for choosing a filter type -->
-	<label for="filter-type">Filter Type:</label>
-	<select id="filter-type"> <!-- there was a typo here saying "filer-type" instead of "filter-type"-->
-		<option value="lowpass">Low-Pass</option>
-		<option value="highpass">High-Pass</option>
-		<option value="bandpass">Band-Pass</option>
-		<option value="notch">Notch</option>
-	</select>
+		<!-- this is the drop down burger for choosing a filter type -->
+		<label for="filter-type">Filter Type:</label>
+		<select id="filter-type"> <!-- there was a typo here saying "filer-type" instead of "filter-type"-->
+			<option value="lowpass">Low-Pass</option>
+			<option value="highpass">High-Pass</option>
+			<option value="bandpass">Band-Pass</option>
+			<option value="notch">Notch</option>
+		</select>
 
-	<!-- this button is still used to start and resume audio -->
-	<button id="play-btn" type="button">Play</button>
+		<!-- this button is still used to start and resume audio -->
+		<button id="play-btn" type="button">Play</button>
+	</main>
 	
 	<script type="module" src="./src/main.mjs"></script>
 </body>
