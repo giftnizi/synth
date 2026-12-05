@@ -17,6 +17,13 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 
 05 Dec succesfully limited the amount of octaves. will clean up comments later
 
+06 Dec add a draft look at the synth, and the drop downs. it looks alright really, nothing much. clean up on comments will come later
+
+
+
+- 2026-12-06 (d7d2eba): 06-DEC-2026 ---index.html was linked to the css, check for comments to see how that was done
+- 2026-12-06 (ee4a0f9): 06-DEC-2026 ---decided to add a simple css addition to the project, it looks alright, may get better as time goes by
+- 2026-12-05 (4cb2dbc): 05-DEC-2026 ---updated NOTES.md with an idea for the future, mainly about typos and comment clearing
 - 2026-12-05 (ab0b3ef): 05-DEC-2026 ---was able to succesfully add a limit to what  octaves play, from 0-7
 - 2026-12-05 (9bdf5fe): 05-DEC-2026 ---tested to see if the code is limited to 7 octaves
 - 2026-12-04 (01663d5): 04-DEC-2026 ---first readme
