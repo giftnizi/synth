@@ -1,0 +1,63 @@
+* {
+	box-sizing: border-box;
+}
+/* decided to go with shades of simple blue and grey, everything is centered, like a control panel */
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	font-family: system--ui, sans-serif;
+	background: #14164a;
+	color: #f2f4f8;
+}
+
+/* this is the main command section. where all the options are to manually control */
+.synth-panel {
+	display: grid;
+	gap: 0.9rem;
+	width: min(92vw, 340px);
+	padding: 1.5rem;
+	border: 1px solid #2b303a;
+	border-radius: 10px;
+	background: #1d2128;
+	
+}
+
+label {
+	font-size: 0..9rem;
+	color: #c5ccd8;
+	
+}
+
+select,
+button {
+	width: 100%; 
+	padding: 0.6rem 0.75rem;
+	border:1px solid #3a414f;
+	border-radius: 6px;
+	font-size: 1rem;
+	
+}
+
+select {
+	background: #14161a;
+	color: #f2f4f8;
+	
+}
+
+button {
+	cursor: pointer; 
+	font-weight: 600;
+	background: #3b82f6;
+	border-color: #3b82f6;
+	color: #ffffff;
+	
+}
+
+button:hover {
+	background: #2563eb;
+	
+}
+
+/* this is barebones, i am considering updating it as the features increase but for now we stick with this */
