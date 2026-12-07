@@ -1,7 +1,7 @@
 
 //importing the freq converter & octave shifter from the local ES module with synth/src
 import {noteToFreq, shiftNoteOctave} from './note.mjs';
-
+import {state} from './state.mjs'; // this includes the octaveOffset
 //this section of code grabs the delcared ui controls within the index.html file
 const playBtn = document.getElementById('play-btn');
 const waveSelect = document.getElementById('waveform-select');
@@ -44,7 +44,7 @@ const KEY_TO_NOTE = {
 } //was trigger happy in adding extra values forgot to put it all in quotations such that i reads as a string
 
 let audioCtx = null; //using a single audiocontect refernce this time, soo that we dont spawn multiple nor unlimited all at once
-let octaveOffset = 0; //defining the default state of the octave shifter its logic to update is after audioCtx
+//let octaveOffset = 0; //moveed to src/sate.mjs
 
 //this logic is used to check wether audio has been said to play after clicking the button
 async function ensureAudioContext() {
@@ -109,7 +109,7 @@ const octaveButtons = document.querySelectorAll('.octave-btn');
 
 octaveButtons.forEach(btn => {
 	btn.addEventListener('click', () =>{
-		octaveOffset = Number(btn.dataset.octave);
+		state.octaveOffset = Number(btn.dataset.octave);
 		octaveButtons.forEach(b => {
 			const active = b === btn;
 			b.classList.toggle('is-active', active);
@@ -130,7 +130,7 @@ window.addEventListener('keydown', (event) => {
 	}
 	const noteName = KEY_TO_NOTE[event.key.toLowerCase()];
 	if (noteName) {
-		const shiftedNote = shiftNoteOctave(noteName, octaveOffset); //newly added to apply when a note is triggered
+		const shiftedNote = shiftNoteOctave(noteName, state.octaveOffset); //newly added to apply when a note is triggered
 		playNote(shiftedNote);
 	}
 });
