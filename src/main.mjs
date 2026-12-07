@@ -1,6 +1,6 @@
 
-//importing the freq converter from the local ES module with synth/src
-import {noteToFreq} from './note.mjs';
+//importing the freq converter & octave shifter from the local ES module with synth/src
+import {noteToFreq, shiftNoteOctave} from './note.mjs';
 
 //this section of code grabs the delcared ui controls within the index.html file
 const playBtn = document.getElementById('play-btn');
@@ -29,8 +29,7 @@ const KEY_TO_NOTE = {
 	n: 'A3',
 	j: 'A#3',
 	m: 'B3',
-	',': 'C4', //Uncaught SyntaxError: Unexpected identifier 'u' i missed adding a comma
-	u: 'C4',
+	',': 'C4', //Uncaught SyntaxError: Unexpected identifier 'u' i missed adding a comma, removed 'u'
 	'8': 'C#4',
 	i: 'D4',
 	'9': 'D#4',
@@ -43,8 +42,9 @@ const KEY_TO_NOTE = {
 	'6': 'A#4',
 	y: 'B4',
 } //was trigger happy in adding extra values forgot to put it all in quotations such that i reads as a string
-//using a single audiocontect refernce this time, soo that we dont spawn multiple nor unlimited all at once
-let audioCtx = null;
+
+let audioCtx = null; //using a single audiocontect refernce this time, soo that we dont spawn multiple nor unlimited all at once
+let octaveOffset = 0; //defining the default state of the octave shifter its logic to update is after audioCtx
 
 //this logic is used to check wether audio has been said to play after clicking the button
 async function ensureAudioContext() {
@@ -104,18 +104,33 @@ async function playNote(noteName) {
 	osc.stop(releaseEnd + 0.02);
 }
 
+//logic for octave shifter connected to both src/note.mjs (math) and style.css (visible toggle);
+const octaveButtons = document.querySelectorAll('.octave-btn');
+
+octaveButtons.forEach(btn => {
+	btn.addEventListener('click', () =>{
+		octaveOffset = Number(btn.dataset.octave);
+		octaveButtons.forEach(b => {
+			const active = b === btn;
+			b.classList.toggle('is-active', active);
+			b.setAttribute('aria-pressed', String(active));
+		});
+	});
+});
+
 //keeping this play button for testing, just incase we need to debug using it
-playBtn.addEventListener('click', () =>{
-	playNote('A4');
+playBtn.addEventListener('click', () => {
+	playNote('A4'); //testing if it works
 });
 
 //plays the note after it being pressed on the keyboard (doesnt continues play the note when the key is held)
-window.addEventListener('keydown', (event) =>{
+window.addEventListener('keydown', (event) => {
 	if (event.repeat){
 		return; //caught a typo here, it was returun before
 	}
 	const noteName = KEY_TO_NOTE[event.key.toLowerCase()];
-	if (noteName){
-		playNote(noteName);
+	if (noteName) {
+		const shiftedNote = shiftNoteOctave(noteName, octaveOffset); //newly added to apply when a note is triggered
+		playNote(shiftedNote);
 	}
 });
