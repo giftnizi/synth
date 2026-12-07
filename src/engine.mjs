@@ -14,7 +14,6 @@ const FILTER_PRESET = {
 }; //this is a object literal
 
 //this logic is used to check wether audio has been said to play after clicking the button
-//creating the audio context, resume if suspended. playnote call passes through here so we only need one
 export async function ensureAudioContext() {
 	//it created the audiocontext after the first press
 	if (!audioCtx){
