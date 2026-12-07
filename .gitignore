@@ -1,2 +1,11 @@
+#Env variables and secrets
+.env
+
+#Dependencies
 node_modules
+
+#OS generated files
 .DS_Store
+
+#others
+CHORD_IDEA.md
