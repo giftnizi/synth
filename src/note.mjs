@@ -19,7 +19,7 @@ export function noteToFreq(name){
 
 	//throws an error making sure that the input is not empty and that we know something wrong is happening
 	if (typeof name !== 'string' || name.length < 2){
-		throw new Error (`Invalid not name "${name}: expected a string such as "C4" or "Db5".`);
+		throw new Error (`Invalid note name "${name}": expected a string such as "C4" or "Db5".`);
 	}
 
 	//this line extracts the final character and cconverts it to a base 10 integer
@@ -51,4 +51,20 @@ export function noteToFreq(name){
 	const frequency = 440 * Math.pow(2, n / 12);
 	
 	return frequency;
+};
+
+//this is an attempt to add an octave shift helper
+export function shiftNoteOctave(noteName, offset){
+	if (typeof noteName !== 'string' || noteName.length < 2){
+		throw new Error(`Invalid note name "${noteName}".`);
+	}
+	const octave = parseInt(noteName.slice(-1), 10);
+	const pitchClass = noteName.slice(0, -1);
+
+	if (Number.isNaN(octave)){
+		throw new Error(`Invalid octave in note "${noteName}".`);
+	}
+
+	const nextOctave = Math.min(7, Math.max(0, octave + offset)); //this limits the amount of octaves you can click up to or down to
+	return `${pitchClass}${nextOctave}`;
 };
