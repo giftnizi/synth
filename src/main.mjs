@@ -2,7 +2,10 @@
 //importing the freq converter & octave shifter from the local ES module with synth/src
 import {shiftNoteOctave} from './note.mjs'; //removed note to freq since its within engine.mjs
 import {state} from './state.mjs'; // this includes the octaveOffset
-import {playNote} from './engine.mjs';
+import {playNote} from './engine.mjs'; //contains the audio context logic
+import {setupKeyboard} from './keyboard.mjs'; //contains the notes linked to each keyboard key
+
+
 //this section of code grabs the delcared ui controls within the index.html file
 const playBtn = document.getElementById('play-btn');
 const waveSelect = document.getElementById('waveform-select');
@@ -10,32 +13,6 @@ const filterSelect = document.getElementById('filter-type');
 
 
 //mapping keyboard notes lowercase to note names
-const KEY_TO_NOTE = {
-	z: 'C3',
-	s: 'C#3',
-	x: 'D3',
-	d: 'D#3',
-	c: 'E3',
-	v: 'F3',
-	g: 'F#3',
-	b: 'G3',
-	h: 'G#3',
-	n: 'A3',
-	j: 'A#3',
-	m: 'B3',
-	',': 'C4', //Uncaught SyntaxError: Unexpected identifier 'u' i missed adding a comma, removed 'u'
-	'8': 'C#4',
-	i: 'D4',
-	'9': 'D#4',
-	o: 'E4',
-	p: 'F4',
-	'-': 'F#4',
-	'[': 'G4',
-	'=': 'G#4',
-	t: 'A4',
-	'6': 'A#4',
-	y: 'B4',
-} //was trigger happy in adding extra values forgot to put it all in quotations such that i reads as a string
 
 //reads the current UI selects
 function currentConfig() {
@@ -64,14 +41,8 @@ playBtn.addEventListener('click', () => {
 	playNote('A4', currentConfig()); //testing if it works
 });
 
-//plays the note after it being pressed on the keyboard (doesnt continues play the note when the key is held)
-window.addEventListener('keydown', (event) => {
-	if (event.repeat){
-		return; //caught a typo here, it was returun before
-	}
-	const noteName = KEY_TO_NOTE[event.key.toLowerCase()];
-	if (noteName) {
-		const shiftedNote = shiftNoteOctave(noteName, state.octaveOffset); //newly added to apply when a note is triggered
-		playNote(shiftedNote, currentConfig);
-	}
+//keyboard: a key was pressed. shift by current octave, play with whatever waveform/filter the UI is showing.
+setupKeyboard((noteName) => {
+  const shifted = shiftNoteOctave(noteName, state.octaveOffset);
+  playNote(shifted, currentConfig());
 });
