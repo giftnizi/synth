@@ -19,8 +19,28 @@ NB: use python3 -m http.server 8000 within /synth in order to start the server r
 
 06 Dec add a draft look at the synth, and the drop downs. it looks alright really, nothing much. clean up on comments will come later
 
+07 Dec functional octave switcher, will proabably added logic that allows the user to see how many octaves they have shifted
+
+07 Dec decided to perform a separation of concerns
+
+08 Dec refactoring the project
+
+09 Dec further refactor and clean up before next phase
 
 
+- 2026-12-09 (1c3b4ec): 09-DEC-2026 ---updated to incclude the removal of debug.mjs, only using the file locally
+- 2026-12-09 (5ea92da): 09-DEC-2026 ---removed debug.mjs, felt it was redundant for the viewers to see
+- 2026-12-08 (b397f90): 08-DEC-2028 ---refactor: extract audio engine from main into engine.mjs
+- 2026-12-08 (8e17e99): 08-DEC-2026 ---engine.mjs becomes pure audio and its logic, tested without a page
+- 2026-12-08 (e1add16): 03-DEC-2026 ---readjusted main to place logic within engine.mjs the point of the whole refactor in one sentence: modules that don't need to know something, shouldn't
+- 2026-12-08 (cd60d0b): 08-DEC-2026 ---first addition of an extracted concern
+- 2026-12-08 (0c9d7a1): 08-DEC-2026 ---main.mjs is being updated to not be as cluttered, by using separation of concerns
+- 2026-12-07 (2eecf16): 07-DEC-2026 ---this now includes the updated div and its style property/id from index
+- 2026-12-07 (12a334b): 07-DEC-2026 ---included all the logic into the octave shifter with the newly added export function shiftNoteOctave
+- 2026-12-07 (6cd7781): 07-DEC-2026 ---added the link between the style.css and the export of shiftNoteOctave created in note.mjs
+- 2026-12-07 (67f8bea): 07-DEC-2026 ---updated index to include a div class giving us the option of hearing notes in 3 octave ranges
+- 2026-12-07 (7ef5772): 07-DEC-2026 ---updated to include files to be ignored
+- 2026-12-06 (11a803e): 06-DEC-2026 ---just an idea jotted in the markdown for the night, will be resting early this time
 - 2026-12-06 (d7d2eba): 06-DEC-2026 ---index.html was linked to the css, check for comments to see how that was done
 - 2026-12-06 (ee4a0f9): 06-DEC-2026 ---decided to add a simple css addition to the project, it looks alright, may get better as time goes by
 - 2026-12-05 (4cb2dbc): 05-DEC-2026 ---updated NOTES.md with an idea for the future, mainly about typos and comment clearing
