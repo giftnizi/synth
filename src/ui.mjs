@@ -15,17 +15,17 @@ export function currentConfig() {
 }
 
 //Wires up all UI controls. Calls in this structure:
-
 export function setupControls({onPlayClick, onOctaveChange}){
 //onPlayClick() — when the play button is clicked
 //onOctaveChange(newOffset) — when an octave button is clicked, AFTER the active state has been updated visually
-
 	playBtn.addEventListener('click', () => onPlayClick());
 	
-	octaveButtons.forEach(btn => {
+	octaveButtons.forEach((btn) => {
+	//missed paranethesis on 'btn'
 		btn.addEventListener('click', () =>{
 			const newOffset = Number(btn.dataset.octave);
-			octaveButtons.forEach(b => {
+			octaveButtons.forEach((b) => {
+			//missed paranethesis on 'b'
 				const active = b === btn;
 				b.classList.toggle('is-active', active);
 				b.setAttribute('aria-pressed', String(active));
