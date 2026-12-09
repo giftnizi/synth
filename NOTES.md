@@ -1,33 +1,35 @@
 NB: use python3 -m http.server 8000 within /synth in order to start the server required for this project
 
+NOVEMBER 2026
 28 Nov reviewing work, checking improvements and understanding the files we have
-
 29 Nov i decided to add the option of control within the index html file. this gives us leverage on choosing which type of sign wave should pllay over just a button
-
 30 Nov focused on adjusting how the audio sounds a bit, like the adsr of the sound
 
+DECEMBER 2026
 01 Dec considering the option of using the keyboard within index to play keys instead of a single audioCtx, may tackle later
-
 02 Dec succesfully debuged the errors that arose when typing out the code
 🪅🪅🪅🪅 it works 🎊🎊🎊 alright time to get some sleep, see you next time
-
 03 Dec today i decided to take a break and study a bit more of the code, exploring ideas
-
 04 Dec checked the logic within notes.mjs and noticed that C#9 parses, will change that eventually.
-
 05 Dec succesfully limited the amount of octaves. will clean up comments later
-
 06 Dec add a draft look at the synth, and the drop downs. it looks alright really, nothing much. clean up on comments will come later
-
 07 Dec functional octave switcher, will proabably added logic that allows the user to see how many octaves they have shifted
-
 07 Dec decided to perform a separation of concerns
-
 08 Dec refactoring the project
-
 09 Dec further refactor and clean up before next phase
+10 Dec the final refactor, havent tested it, couldve pushed broken code
+10 Dec this time it works caught a few errors but i also noticed that i forgot to remove the onClick logic, after removing it from the newly made main.mjs, it works fine
 
+GIT LOGS BELOW
 
+- 
+- 2026-12-10 (b07ad1b): 10-DEC-2026 ---touched up a few lines that were missing paranthesis after debugging for why th refactor broke
+- 2026-12-10 (02c4749): 10-DEC-2026 ---removed the old onClick logic from main that conflicted with the ui interaction and import modules
+- 2026-12-10 (9038c9a): 10-DEC-2026 ---extracted the ui elements from main. now main is the piece together, clean
+- 2026-12-10 (e6d4f28): 10-DEC-2026 ---refactor of the ui anad its interactions from src/main.mjs
+- 2026-12-09 (a0f2180): 09-DEC-2026 ---this file now contains all the keyboard related logic and information (relative to the notes on a piano) for future use
+- 2026-12-09 (25a1a6b): 09-DEC-2026 ---transfered over the KEY_TO_NOTE logic and keydown event listener into src/keyboard.mjs
+- 2026-12-09 (b1e85b8): 09-DEC-2026 ---NOTES.md now includes the last updated changes for the past 3 days
 - 2026-12-09 (1c3b4ec): 09-DEC-2026 ---updated to incclude the removal of debug.mjs, only using the file locally
 - 2026-12-09 (5ea92da): 09-DEC-2026 ---removed debug.mjs, felt it was redundant for the viewers to see
 - 2026-12-08 (b397f90): 08-DEC-2028 ---refactor: extract audio engine from main into engine.mjs
