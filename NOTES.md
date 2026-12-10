@@ -20,6 +20,17 @@ DECEMBER 2026
 10 Dec the final refactor, havent tested it, couldve pushed broken code
 10 Dec this time it works caught a few errors but i also noticed that i forgot to remove the onClick logic, after removing it from the newly made main.mjs, it works fine
 
+11 Dec brainstorming and realizing 
+	1). Play button not using octaveOffset: Right now in main.mjs, clicking Play always plays 'A4' (onPlayClick: () => playNote('A4', currentConfig())), while keyboard notes go through shiftNoteOctave
+		It works today, so you only care if you expect the Play button to follow the -1 / 0 / +1 octave toggle too
+	2). Envelope hold line in engine.mjs: In playNote, you have gain.gain.setValueAtTime(peakGain, releaseStart) right after linearRampToValueAtTime(peakGain, now + attack)
+		Because attack (0.02) is much shorter than releaseStart (now + 0.97), it sounds fine right now—it's just worth knowing how Web Audio schedules ramps if you ever make attack longer or want a smooth sustain curve.
+	3). Octave range (0–7): note.mjs clamps octaves to 0–7.
+		With your current keys (C3–B4) and -1 / +1 shift (C2–B5), you stay comfortably inside 0–7
+		It only becomes relevant later if a chord or octave shift tries to go below 0 or above 7
+	
+
+
 GIT LOGS BELOW
 
 - 
