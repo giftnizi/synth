@@ -1,10 +1,11 @@
+import {PITCH_OFFSETS} from './note.mjs'; //get chords would read the semitone numbers instead of repeating the 0-11
 //Semitone intervals that are measured upward from a chords root note. where the root note is (0)
-export const CHORD_INTERALS = {
+export const CHORD_INTVERVALS = { //typo was originally CHORD_INTERALS
 	major: [0, 4, 7], //example with Cmaj C=0, E=4, G=7
 	minor: [0, 3, 7],
 	dim: [0, 3, 6],
 	maj7: [0, 4, 7. 11],
-	min: [0, 3, 7, 10],
+	min7: [0, 3, 7, 10],
 };
 
 //clockise cirle of fithd using the majot roots, each step moves up a fifth or 7 semitones.
@@ -16,5 +17,29 @@ export const CIRCLE_OF_FIFTHS_MAJORS = [
 export const CIRCLE_OF_FIFTHD_MINORS = [
 	'Am', 'Em', 'Bm', 'F#m', 'C#m', 'G#m', 'D#m', 'Bbm', 'Fm', 'Cm', 'Gm', 'Dm',
 ];
-
 //this only contains the relavant logic into how to build chords, which notes make up chords
+
+//incas
+const CHROMATIC_SHARPS [
+	'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B',
+]; //we need chromatic sharps because once we add the root and semitoneStep plus baseOctave * 12 we end up with a number
+//After the math adds semitones and gives a number between 0 and 11 (for example, 11 for a major 7th above C),
+//CHROMATIC_SHARPS[11] looks up the name at index 11 ('B') so the function can return 'B4' instead of '114'.
+
+export function getChordNotes(root, quality = 'major', baseOctave = 4){
+	const intervals = CHORD_INTERVALS[quality];
+	const rootIndex = PITCH_OFFSETS[root];
+
+	if (!intervals){
+		throw new Error(`Unknown chord quality "${quality}"`);
+	}
+	if (rootIndex === undefined){
+		throw new Error(`Unknown chord root "${root}"`);
+	}
+	return intervals.map((semitoneStep) => {
+		const absoluteFromC0 = (baseOctave * 12) + rootIndex + semitoneStep;
+		const octave = Math.min((7, Math.max(0, Math.floor(absoluteFromC0 / 12))));
+		const pitchIndex = ((absoluteFromC0 % 12) + 12) % 12;
+		return `${CHROMATIC_SHARPS[pitchIndex]}${octave};`
+	});
+}
