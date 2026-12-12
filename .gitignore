@@ -10,3 +10,4 @@ node_modules
 #others
 CHORD_IDEA.md
 debug.mjs
+test.mjs
