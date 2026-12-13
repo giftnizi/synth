@@ -29,11 +29,23 @@ DECEMBER 2026
 		With your current keys (C3–B4) and -1 / +1 shift (C2–B5), you stay comfortably inside 0–7
 		It only becomes relevant later if a chord or octave shift tries to go below 0 or above 7
 	
+12 Dec added chords.mjs, exported PITCH_OFFSET logic works, used the following node logic to debug for error
+	node --input-type=module -e "import('./src/chords.mjs').then(m => console.log(m.getChordNotes('C', 'major', 4), m.getChordNotes('A', 'minor', 4), m.getChordNotes('G', 'maj7', 3)))"
 
+13 Dec spent most of my time realizing that subtle adjustments or additions to the refactored codebase now means that switching through and debugging can cause a chain effect, especially on modules that depend on others
+	i also completed playbutton to be affected by octaveOffset, i will try and figure out how to do so with chords, it didnt work on the first few attempts, i wont stress it tonight
 
+		
 GIT LOGS BELOW
 
 - 
+- 2026-12-12 (0c11aa7): 12-DEC-2026 ---finally fixed all the code, was typos everywhere, i am only human
+- 2026-12-12 (0c1cbe1): 12-DEC-2026 ---exports PITCH_OFFSET to be imported in chords.mjs
+- 2026-12-12 (4004d33): 12-DEC-2026 ---now ignores the debug for src/chords.mjs
+- 2026-12-12 (567b671): 12-DEC-2026 ---added intervals map and fixed a few typo errors, comments explaining logic
+- 2026-12-12 (bc9095c): 12-DEC-2026 ---this is used to build a chord, basic logic for circle of fifths
+- 2026-12-11 (22d8f00): 11-DEC-2026 ---updated to keep in mind the possible friction points that may occur with further changes
+- 2026-12-10 (fba089d): 10-DEC-2026 ---Refactor complete, now the code has multiple clean modules that can be updated individually in relations to the DOM and src/main.mjs
 - 2026-12-10 (b07ad1b): 10-DEC-2026 ---touched up a few lines that were missing paranthesis after debugging for why th refactor broke
 - 2026-12-10 (02c4749): 10-DEC-2026 ---removed the old onClick logic from main that conflicted with the ui interaction and import modules
 - 2026-12-10 (9038c9a): 10-DEC-2026 ---extracted the ui elements from main. now main is the piece together, clean
