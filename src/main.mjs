@@ -3,7 +3,8 @@ import {shiftNoteOctave} from './note.mjs'; //removed note to freq since its wit
 import {state} from './state.mjs'; // this includes the octaveOffset
 import {playNote} from './engine.mjs'; //contains the audio context logic
 import {setupKeyboard} from './keyboard.mjs'; //contains the notes linked to each keyboard key
-import {currentConfig, setupControls} from './ui.mjs' //wires up the ui controls
+import {currentConfig, setupControls} from './ui.mjs'; //wires up the ui controls added a semicolon
+import {playChord} from './chordEngine.mjs'; // pulls the amateur chord engine for testing
 //keyboard: a key was pressed. shift by current octave, play with whatever waveform/filter the UI is showing.
 setupKeyboard((noteName) => {
   const shifted = shiftNoteOctave(noteName, state.octaveOffset);
@@ -11,7 +12,9 @@ setupKeyboard((noteName) => {
 });
 //ui: wiring the play button and the octave buttons
 setupControls({
-	onPlayClick: () => playNote('A4', currentConfig()),
+	onPlayClick: () => playNote(shiftNoteOctave('A4', state.octaveOffset), currentConfig()),
+	onChordClick: () => playChord('A', 'minor', currentConfig()),
+	//playbutton and playChord now respects octave shifting
 	onOctaveChange: (newOffset) => {
 		state.octaveOffset = newOffset;
 	},
@@ -22,3 +25,6 @@ setupControls({
 //ui.mjs -> (nothing)
 //state.mjs -> (nothing)
 //note.mjs -> (nothing)
+
+//window.playChord = playChord;
+//window.currentConfig = currentConfig; //was used to test the chord functionality
