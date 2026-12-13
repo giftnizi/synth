@@ -49,7 +49,7 @@ export async function playNote(noteName, config) {
 	//creating gain node schedule attack/hold/release envelope,  which puts an output level
 	const gain = ctx.createGain();
 	//working on th envelope of the audioCtx (NB Keep attack + release smaller than duration)
-	const peakGain = 0.2;	//highest volume output
+	const peakGain = config.peakGain ?? 0.2;	//plays the set volume output
 	const attack = 0.02;	//fade in length
 	const release = 0.03;	//fade out before the note ends
 	const duration = 1.0;	//total audioCtx length/duration
