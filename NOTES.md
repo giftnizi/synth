@@ -35,6 +35,7 @@ DECEMBER 2026
 13 Dec spent most of my time realizing that subtle adjustments or additions to the refactored codebase now means that switching through and debugging can cause a chain effect, especially on modules that depend on others
 	i also completed playbutton to be affected by octaveOffset, i will try and figure out how to do so with chords, it didnt work on the first few attempts, i wont stress it tonight
 
+14 Dec deciding on building the chords for generation and picking, looking into thr available options and how it would affect my project
 		
 GIT LOGS BELOW
 
