@@ -10,9 +10,10 @@ function makePad(root, quality, label, onChordSelected){
 	btn.type = 'button';
 	btn.className = 'chord-pad';
 	btn.dataset.root = root; //this becomes <button data-root="C">
-	btn.dataset.quality = qaulity; //becomes <button data-qaulity="major">
-	btn.textContext = label; //this is the visible test on the button
-
+	btn.dataset.quality = quality; //becomes <button data-qaulity="major">
+	//caught a typo here, qaulity was the original
+	btn.textContent = label; //this is the visible test on the button
+	//accidentally typed textContext instead of textContent which led to the chords not being labeled over the pad
 	btn.addEventListener('click', () => onChordSelected(root, quality));
 	return btn;
 }
