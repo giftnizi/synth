@@ -15,8 +15,8 @@ export const CIRCLE_OF_FIFTHS_MAJORS = [
 
 //relative minor paired in order wwith the circle of fifths shown above
 export const CIRCLE_OF_FIFTHS_MINORS = [ //typo was FIFTHD instead of FIFTHS
-	'Am', 'Em', 'Bm', 'F#m', 'C#m', 'G#m', 'D#m', 'Bbm', 'Fm', 'Cm', 'Gm', 'Dm',
-];
+	'A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'Bb', 'F', 'C', 'G', 'D',
+];//so i removed the inconsistency that carries an "m" here so that with pallete mjs, it could iterate both instead of having two palettes, its a circle after all.
 //this only contains the relavant logic into how to build chords, which notes make up chords
 
 //incas
