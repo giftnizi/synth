@@ -36,7 +36,12 @@ DECEMBER 2026
 	i also completed playbutton to be affected by octaveOffset, i will try and figure out how to do so with chords, it didnt work on the first few attempts, i wont stress it tonight
 
 14 Dec deciding on building the chords for generation and picking, looking into thr available options and how it would affect my project
-		
+
+15 Dec noticed that when trying to build chords for generation picking, we could use a palette which would use the circle of fifths we establihsed in chords.mjs issue was the minor variation had an apppended "m" on its root
+	which is an issue because a root is actually just the note itself, so instead i removed the m. after all we could add the "qaulity" which is the state of major or minor	
+
+15 Dec what palette does is it Reads the two circle arrays, builds 24 buttons (12 majors + 12 relative minors), wires each one to a callback, and appends them into a container you give it.
+	it is now fully functional and works as it should, yet, it is not complete. second phase and third may integrate an engine
 GIT LOGS BELOW
 
 - 
