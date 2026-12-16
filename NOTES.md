@@ -42,6 +42,11 @@ DECEMBER 2026
 
 15 Dec what palette does is it Reads the two circle arrays, builds 24 buttons (12 majors + 12 relative minors), wires each one to a callback, and appends them into a container you give it.
 	it is now fully functional and works as it should, yet, it is not complete. second phase and third may integrate an engine
+
+16 Dec within gitignore i have a chords_idea.md file which contains the journey of this project.
+	i have reached stage 3 of 7 and potentially more. step 4 now shifts into how i want to structure the interface a bit
+	to which i have concluded, for mobile it would be cool to drag and drop chords. after doing some researcch, i noticedd it wasnt as simple, because there is no pointer within mobile
+	but there is a solution, and its been used before. i will be looking into it and seeing how i can get it working with the chords i have, essentially creating a progression grid that is both pointer and touch accessible with typescript
 GIT LOGS BELOW
 
 - 
