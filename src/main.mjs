@@ -6,6 +6,8 @@ import {setupKeyboard} from './keyboard.mjs'; //contains the notes linked to eac
 import {currentConfig, setupControls} from './ui.mjs'; //wires up the ui controls added a semicolon
 import {playChord} from './chordEngine.mjs'; // pulls the amateur chord engine for testing
 import {renderPalette} from './palette.mjs'; //this is for index.html to obtain the id
+import {renderGrid} from './progression.mjs';
+
 //keyboard: a key was pressed. shift by current octave, play with whatever waveform/filter the UI is showing.
 setupKeyboard((noteName) => {
   const shifted = shiftNoteOctave(noteName, state.octaveOffset);
@@ -21,6 +23,7 @@ setupControls({
 	},
 });
 
+renderGrid(document.getElementById('progression-grid'));
 //index.html chord-palette logic
 renderPalette(
 	document.getElementById('chord-palette'),
