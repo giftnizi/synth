@@ -93,3 +93,20 @@ button:hover {
   padding: 0.5rem 0.25rem;
 }
 /* this is barebones, i am considering updating it as the features increase but for now we stick with this */
+
+#progression-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 0.5rem;
+	width: min(92vw, 9000px);
+	margin-top: 1rem;
+}
+
+.progression-slot {
+	min-height: 3rem;
+	border: 1px fashed #3a414f;
+	border-radius: 6px;
+	display: grid;
+	place-items: center;
+	color: #6b7280;
+}
