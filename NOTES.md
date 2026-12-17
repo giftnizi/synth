@@ -47,6 +47,15 @@ DECEMBER 2026
 	i have reached stage 3 of 7 and potentially more. step 4 now shifts into how i want to structure the interface a bit
 	to which i have concluded, for mobile it would be cool to drag and drop chords. after doing some researcch, i noticedd it wasnt as simple, because there is no pointer within mobile
 	but there is a solution, and its been used before. i will be looking into it and seeing how i can get it working with the chords i have, essentially creating a progression grid that is both pointer and touch accessible with typescript
+
+17 Dec ive figured out that creating progression.mjs will have the job to render 4 empty slot divs. its smaller than what palette.mjs now does.
+	using the similar logic to palette uses appendChlid after creatinga button, we will be creating a div
+
+17 Dec ran into a few issues here like that the console was clean rendering nothing. which meant that something wasnt importing. i realized that i had typed getElementById() instead of createElement() for the 'div'.
+	which is why nothing errored loud, and so when i debugged for it, i struggled. until i read line for line. after the fix there was an output with document.querySelectorAll('.progression-slot').length using the browser console
+	but there was no visual indication. i keep making these small typos like writing fashed instead of dashed. it works now. a clean branch.
+
+	.
 GIT LOGS BELOW
 
 - 
